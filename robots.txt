@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://suns50369-collab.github.io/procharona-desk/sitemap.xml
