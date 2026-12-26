@@ -485,7 +485,79 @@ body{padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px
 .free-tag{display:inline-flex;align-items:center;gap:7px;padding:5px 13px;border-radius:99px;font-weight:700;font-size:.86rem;
   color:var(--green);background:color-mix(in srgb,var(--green) 11%,var(--surface));
   border:1px solid color-mix(in srgb,var(--green) 42%,transparent);vertical-align:middle;margin-left:10px}
-
+/* প্রতীকের ঘর: বাঁয়ে ছবি, ডানদিকে নিচের চিহ্ন (dropdown arrow)।
+   চিহ্নে চাপ দিলে সব প্রতীক নাম-ছবিসহ একের পর এক dropdown
+   তালিকায় আসে; নামে চাপ দিলে ঘরে ও পোস্টারে বসে। ঘরে নিজে
+   নাম লিখলেও ছবি বসে। তালিকা খোলা না থাকলে ঘর ভরে না। */
+.symbol-control{position:relative}
+.symbol-control input{padding-left:62px;padding-right:66px;min-height:58px;font-weight:700}
+.symbol-field-icon{position:absolute;left:9px;top:50%;transform:translateY(-50%);z-index:2;
+  width:44px;height:44px;border-radius:50%;display:grid;place-items:center;pointer-events:none;
+  font-size:30px;line-height:1;background:var(--surface);
+  border:2px solid color-mix(in srgb,var(--brass) 65%,transparent);box-shadow:var(--shadow-sm)}
+.symbol-field-icon canvas{display:block}
+.symbol-arrow{position:absolute;right:6px;top:50%;transform:translateY(-50%);z-index:2;
+  width:50px;height:46px;border:0;border-radius:9px;display:grid;place-items:center;
+  color:var(--brass-ink);background:color-mix(in srgb,var(--brass) 14%,var(--surface));
+  border-left:1px solid color-mix(in srgb,var(--brass) 40%,transparent)}
+.symbol-arrow:hover{background:color-mix(in srgb,var(--brass) 24%,var(--surface))}
+.symbol-arrow svg{width:24px;height:24px;transition:transform .18s ease}
+.symbol-arrow[aria-expanded="true"] svg{transform:rotate(180deg)}
+.symbol-hint{margin-top:7px;color:var(--ink-2);font-size:.9rem;line-height:1.5}
+.symbol-hint b{color:var(--ink)}
+.symbol-dropdown{position:absolute;left:0;right:0;top:calc(100% + 7px);z-index:35;
+  max-height:min(370px,62vh);overflow-y:auto;overscroll-behavior:contain;
+  background:var(--surface);border:1.5px solid color-mix(in srgb,var(--brass) 55%,transparent);
+  border-radius:15px;box-shadow:var(--shadow);padding-bottom:6px}
+.symbol-dropdown[hidden]{display:none}
+.symbol-group[hidden]{display:none}
+.symbol-group h4{position:sticky;top:0;z-index:1;margin:0;padding:10px 16px 8px;
+  font-family:"Noto Serif Bengali",serif;font-size:.96rem;font-weight:800;
+  display:flex;align-items:center;gap:9px;background:var(--surface-2);
+  border-bottom:1px solid var(--line)}
+.symbol-group h4 .cnt{font-family:"Hind Siliguri",sans-serif;font-size:.78rem;font-weight:700;color:var(--brass-ink);
+  border:1px solid color-mix(in srgb,var(--brass) 45%,transparent);border-radius:99px;padding:0 9px;
+  background:color-mix(in srgb,var(--brass) 10%,var(--surface))}
+.symbol-row{display:flex;align-items:center;gap:13px;width:100%;min-height:56px;
+  padding:8px 16px;border:0;background:transparent;text-align:left;
+  font-size:1rem;font-weight:700;color:var(--ink);line-height:1.35}
+.symbol-row+.symbol-row{border-top:1px solid var(--line)}
+.symbol-row[hidden]{display:none}
+.symbol-row:hover,.symbol-row:focus-visible{background:color-mix(in srgb,var(--brass) 11%,var(--surface))}
+.symbol-row .sg-ic{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;
+  font-size:29px;line-height:1;background:var(--paper);
+  border:1.5px solid color-mix(in srgb,var(--brass) 45%,transparent)}
+.symbol-row .sg-ic canvas{display:block}
+.symbol-row .sg-name{flex:1;min-width:0}
+.symbol-row .sg-check{flex:none;width:27px;height:27px;border-radius:50%;display:none;place-items:center;
+  background:linear-gradient(180deg,#dcba67,#b98f34);color:#201603;font-weight:800;font-size:.92rem}
+.symbol-row[aria-pressed="true"]{background:color-mix(in srgb,var(--brass) 14%,var(--surface));color:var(--brass-ink)}
+.symbol-row[aria-pressed="true"] .sg-check{display:grid}
+.symbol-none{text-align:center;color:var(--ink-2);padding:20px 14px;font-size:.95rem}
+.symbol-none[hidden]{display:none}
+/* পদ বাছাই — সহজ বোতাম, কিন্তু ঘর ভরবে না */
+.post-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:2px}
+.post-btn{min-height:50px;padding:7px 5px;border:1.5px solid var(--line-strong);border-radius:12px;
+  background:var(--surface);font-weight:800;font-size:.98rem;line-height:1.3;color:var(--ink);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;
+  transition:border-color .15s,background .15s,color .15s}
+.post-btn small{font-weight:600;font-size:.76rem;color:var(--ink-3)}
+.post-btn:hover{border-color:color-mix(in srgb,var(--brass) 65%,transparent)}
+.post-btn[aria-pressed="true"]{background:linear-gradient(180deg,var(--navy-3),var(--navy));color:#fff;
+  border-color:var(--navy);box-shadow:0 8px 18px rgba(10,30,51,.24),inset 0 1px 0 rgba(255,255,255,.18)}
+.post-btn[aria-pressed="true"] small{color:var(--brass-2)}
+/* তৈরি স্লোগান — এক চাপে বসে, ছোট করে সাজানো */
+.chip-row{display:flex;flex-wrap:wrap;gap:7px;margin-top:2px}
+.chip{min-height:42px;padding:8px 14px;border:1.5px solid var(--line-strong);border-radius:99px;
+  background:var(--surface);font-weight:700;font-size:.92rem;line-height:1.35;color:var(--ink-2);
+  transition:border-color .15s,background .15s,color .15s}
+.chip:hover{border-color:color-mix(in srgb,var(--brass) 65%,transparent);color:var(--ink)}
+.chip[aria-pressed="true"]{background:linear-gradient(180deg,#dcba67,#b98f34);border-color:#a37f2c;color:#201603;
+  box-shadow:0 6px 16px rgba(185,143,52,.32),inset 0 1px 0 rgba(255,255,255,.55)}
+.sample-btn{margin-top:12px;min-height:48px;padding:10px 18px;border:1.5px dashed color-mix(in srgb,var(--brass) 60%,transparent);
+  border-radius:12px;background:color-mix(in srgb,var(--brass) 8%,var(--surface));
+  font-weight:700;color:var(--brass-ink);font-size:.96rem}
+.sample-btn:hover{background:color-mix(in srgb,var(--brass) 15%,var(--surface))}
 /* ---------- everyday tools ---------- */
 .tools-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
 @media(max-width:860px){.tools-grid{grid-template-columns:1fr}}
@@ -808,7 +880,7 @@ body{padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px
         <span class="sec-no">৩</span>
         <div>
           <h2>ছবি, নাম, ঠিকানা — পোস্টার তৈরি।<span class="free-tag">সবার জন্য ফ্রি</span></h2>
-          <p>নিজের ছবি দিন, নাম আর ঠিকানা লিখুন, পছন্দের ডিজাইন বেছে নিন — ফেসবুক পোস্ট আর স্টোরির মাপে ঝকঝকে ছবি তৈরি হয়ে যাবে। নির্বাচনী প্রচারণা, শুভেচ্ছা, দোকান-ব্যবসা কিংবা অনুষ্ঠানের আমন্ত্রণ — সব কাজেই চলবে, নির্বাচনের পরেও। ছবি আপনার মোবাইলেই থাকে, কোথাও পাঠানো হয় না।</p>
+          <p>নিজের ছবি দিন, নাম আর ঠিকানা লিখুন — পদ আর স্লোগান বোতামে চাপ দিলেই বসবে। প্রতীকের ঘরের ডানদিকের নিচের চিহ্নটায় চাপ দিলে এবারের ইউপি নির্বাচনের ৪২টিসহ সব প্রতীক নাম ও ছবিসহ একের পর এক আসবে, নামে চাপ দিলেই ঘরে ও পোস্টারে বসবে — চাইলে ঘরে নাম লিখলেও ছবি বসবে। ফেসবুক পোস্ট আর স্টোরির মাপে ঝকঝকে ছবি তৈরি হয়ে যাবে — নির্বাচনী প্রচারণা, শুভেচ্ছা, দোকান-ব্যবসা কিংবা অনুষ্ঠানের আমন্ত্রণ, সব কাজেই চলবে। ছবি আপনার মোবাইলেই থাকে, কোথাও পাঠানো হয় না।</p>
         </div>
       </div>
 
@@ -842,12 +914,47 @@ body{padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px
             <div class="field"><label for="pName">নাম</label><input id="pName" type="text" placeholder="যেমন: মোঃ আব্দুল করিম" autocomplete="name" /></div>
             <div class="field"><label for="pTitle">পদ / পরিচয়</label><input id="pTitle" type="text" placeholder="যেমন: মেম্বার পদপ্রার্থী" /></div>
           </div>
-          <div class="field"><label for="pHeadline">উপরের লেখা (শিরোনাম)</label><input id="pHeadline" type="text" value="আপনার দোয়া ও সমর্থন প্রত্যাশী" /></div>
           <div class="field"><label for="pAddress">ঠিকানা / এলাকা</label><input id="pAddress" type="text" placeholder="যেমন: ৭ নং ওয়ার্ড, গাড়ীদহ ইউনিয়ন, শেরপুর, বগুড়া" /></div>
-          <div class="f2">
-            <div class="field"><label for="pSymbol">প্রতীক (থাকলে)</label><input id="pSymbol" type="text" placeholder="যেমন: ফুটবল" /></div>
-            <div class="field"><label for="pPhone">মোবাইল (দিতে চাইলে)</label><input id="pPhone" type="tel" placeholder="০১×××××××××" autocomplete="tel" /></div>
+          <button class="sample-btn" type="button" id="sampleFill">নমুনা নাম-ঠিকানা বসিয়ে দেখুন</button>
+
+          <div class="field">
+            <label id="sloganLabel">তৈরি লেখা / স্লোগান — এক চাপে বসবে</label>
+            <div class="chip-row" role="group" aria-labelledby="sloganLabel">
+              <button class="chip" type="button" aria-pressed="true" data-slogan="আপনার দোয়া ও সমর্থন প্রত্যাশী">আপনার দোয়া ও সমর্থন প্রত্যাশী</button>
+              <button class="chip" type="button" aria-pressed="false" data-slogan="সততা ও সেবাই আমার অঙ্গীকার">সততা ও সেবাই আমার অঙ্গীকার</button>
+              <button class="chip" type="button" aria-pressed="false" data-slogan="আপনাদের সেবায় পাশে থাকতে চাই">আপনাদের সেবায় পাশে থাকতে চাই</button>
+              <button class="chip" type="button" aria-pressed="false" data-slogan="এলাকার উন্নয়নে আপনার পাশে থাকব">এলাকার উন্নয়নে আপনার পাশে থাকব</button>
+              <button class="chip" type="button" aria-pressed="false" data-slogan="আপনার একটি ভোট, এলাকার উন্নয়ন">আপনার একটি ভোট, এলাকার উন্নয়ন</button>
+              <button class="chip" type="button" aria-pressed="false" data-slogan="ভোট দিন, সেবার সুযোগ দিন">ভোট দিন, সেবার সুযোগ দিন</button>
+            </div>
           </div>
+          <div class="field"><label for="pHeadline">উপরের লেখা (নিজে বদলাতে চাইলে)</label><input id="pHeadline" type="text" value="আপনার দোয়া ও সমর্থন প্রত্যাশী" /></div>
+
+          <div class="field">
+            <label id="postLabel">পদ বেছে নিন</label>
+            <div class="post-grid" role="group" aria-labelledby="postLabel">
+              <button class="post-btn" type="button" aria-pressed="false" data-post="0" data-title="চেয়ারম্যান পদপ্রার্থী">চেয়ারম্যান<small>২০টি প্রতীক</small></button>
+              <button class="post-btn" type="button" aria-pressed="false" data-post="1" data-title="মেম্বার পদপ্রার্থী">মেম্বার<small>১২টি প্রতীক</small></button>
+              <button class="post-btn" type="button" aria-pressed="false" data-post="2" data-title="সংরক্ষিত মহিলা মেম্বার পদপ্রার্থী">মহিলা মেম্বার<small>১০টি প্রতীক</small></button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="pSymbol">প্রতীক</label>
+            <div class="symbol-control">
+              <span class="symbol-field-icon" id="symbolPreviewIcon" aria-hidden="true">⚽</span>
+              <input id="pSymbol" type="text" value="ফুটবল" data-synced="1" placeholder="প্রতীকের নাম লিখুন, অথবা ডানদিকের চিহ্নে চাপ দিন" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="symbolDropdown" aria-autocomplete="list" />
+              <button class="symbol-arrow" type="button" id="symbolArrow" aria-label="সব প্রতীকের তালিকা খুলুন" aria-expanded="false" aria-controls="symbolDropdown">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg>
+              </button>
+              <div class="symbol-dropdown" id="symbolDropdown" role="listbox" aria-label="সব প্রতীক — নামে চাপ দিলে বসবে" hidden>
+                <div id="symbolGroups"></div>
+                <p class="symbol-none" id="symbolNone" hidden>এই নামে কোনো প্রতীক মিলল না — ডানদিকের চিহ্নে চাপ দিয়ে পুরো তালিকা থেকে বেছে নিন, অথবা নামটা লিখেই রাখুন, পোস্টারে নামটাই বসবে।</p>
+              </div>
+            </div>
+            <p class="symbol-hint" id="symbolPreviewText" aria-live="polite">নমুনা হিসেবে ‘ফুটবল’ বসানো আছে — ডানদিকের নিচের চিহ্নটায় চাপ দিলে সব প্রতীক নাম-ছবিসহ একের পর এক আসবে, নামে চাপ দিলেই বদলে যাবে। ঘরে নাম লিখলেও ছবি বসবে।</p>
+          </div>
+          <div class="field"><label for="pPhone">মোবাইল (দিতে চাইলে)</label><input id="pPhone" type="tel" placeholder="০১×××××××××" autocomplete="tel" /></div>
 
           <div class="field">
             <label>কোন মাপে বানাবেন?</label>
@@ -2078,14 +2185,282 @@ var PRESETS={
 };
 var lastPresetHeadline=PRESETS.election.headline;
 
+/* ---------- প্রতীকের ছবি ----------
+   নাম লিখলে/বাছলে সেই প্রতীকের ছবি পোস্টারে বসে।
+   তৃতীয় ঘরে একই প্রতীকের অন্য নাম/বানান। "@" দিয়ে শুরু হলে
+   emoji নেই বলে ছবিটা নিজে এঁকে দেওয়া হয় (drawSymbolIcon)। */
+var SYMBOLS=[
+/* এবারের ইউপি নির্বাচনের ৪২ প্রতীকের যেগুলো নিচের সাধারণ তালিকায় ছিল না */
+["কলার ছড়ি","🍌","কলারছড়ি,কলা ছড়ি"],["চিংড়ি","🦐","চিংড়ি মাছ,ইচা"],
+["জগ","@jug","জগের"],["টেবিল ঘড়ি","⏰","টেবিলঘড়ি,এলার্ম ঘড়ি,অ্যালার্ম ঘড়ি"],
+["দোতলা বাস","@doublebus","দোতালা বাস,ডাবল ডেকার বাস"],["পাগড়ি","👳","পাগড়ির"],
+["বেবিট্যাক্সি","🛺","বেবি ট্যাক্সি,বেবিটেক্সি"],["মোড়া","@mora","মোড়ার,টুল"],
+["রেল-ইঞ্জিন","🚂","রেল ইঞ্জিন,রেলইঞ্জিন,ইঞ্জিন"],["সোফা","🛋️","সোফার"],
+["আলমিরা","@almirah","আলমারি,আলমারী"],["ড্রেসিং টেবিল","@dressing","ড্রেসিংটেবিল"],
+["পালকি","@palki","পালকির"],["ফলের ঝুড়ি","🧺","ফলেরঝুড়ি,ঝুড়ি"],
+["সেলাই মেশিন","@sewing","সেলাইমেশিন,সেলাই মেসিন"],["সূর্যমুখী ফুল","🌻","সূর্যমুখী"],
+["কাপ-পিরিচ","@cup","কাপ পিরিচ,কাপপিরিচ,পিরিচ"],
+["টিউবওয়েল","@tubewell","টিউব ওয়েল,চাপকল,টিউবঅয়েল"],
+["টর্চলাইট","🔦","টর্চ লাইট,টর্চ"],["ট্রাক্টর","🚜","ট্রাকটর"],
+["বৈদ্যুতিক বাল্ব","💡","বাল্ব,ইলেকট্রিক বাল্ব,বৈদ্যুতিক বাতি"],
+["আনারস","🍍","আনারশ"],["চশমা","👓","চসমা"],["মোরগ","🐓","মুরগি,মুরগী,মোরগের"],
+["হাঁস","🦆","হাস"],["ফুটবল","⚽","ফুট বল"],["ক্রিকেট ব্যাট","🏏","ব্যাট,ক্রিকেট"],
+["তালা","🔒","তালাচাবি"],["চাবি","🔑","চাবী"],["ছাতা","☂️",""],
+["বই","📖","পুস্তক"],["কলম","🖊️","কলমের"],["ঘড়ি","⏰","ঘড়ির"],
+["দেয়াল ঘড়ি","🕐","দেওয়াল ঘড়ি"],["হাতঘড়ি","⌚","হাত ঘড়ি"],
+["আপেল","🍎",""],["আম","🥭","আমের"],["কাঁঠাল","@jackfruit","কাঠাল"],
+["মাছ","🐟","মাছের"],["নৌকা","⛵","নৌকার"],["গরুর গাড়ি","@bullock","গরুরগাড়ি,গরু গাড়ি"],
+["রিকশা","@rickshaw","রিক্সা"],["অটোরিকশা","🛺","সিএনজি,অটো,মিশুক"],
+["টেবিল","@table",""],["চেয়ার","🪑","চেয়ারের"],["খাট","🛏️","বিছানা,পালঙ্ক"],
+["দরজা","🚪","দরজার"],["জানালা","🪟","জানালার"],["হারিকেন","🏮","হারিকেনের"],
+["মোমবাতি","🕯️","মোম"],["টর্চ","🔦","টর্চলাইট,টর্চ লাইট"],
+["বৈদ্যুতিক পাখা","@fan","ফ্যান,ইলেকট্রিক পাখা,বৈদ্যুতিক ফ্যান"],
+["হাতপাখা","@handfan","পাখা,হাত পাখা"],
+["টেলিভিশন","📺","টিভি,টেলিভিসন"],["মোবাইল ফোন","📱","মোবাইল,স্মার্টফোন"],
+["টেলিফোন","☎️","ফোন"],["কম্পিউটার","💻","ল্যাপটপ"],
+["সাইকেল","🚲","বাইসাইকেল"],["মোটরসাইকেল","🏍️","মোটর সাইকেল,বাইক,হোন্ডা"],
+["বাস","🚌","বাসের"],["ট্রাক","🚚","ট্রাকের"],["ট্রেন","🚆","রেলগাড়ি,রেল"],
+["উড়োজাহাজ","✈️","বিমান,প্লেন"],["হেলিকপ্টার","🚁",""],
+["সেতু","🌉","ব্রিজ,পুল"],["রাস্তা","🛣️","সড়ক"],["স্কুল","🏫","বিদ্যালয়"],
+["হাসপাতাল","🏥",""],["মসজিদ","🕌",""],["মন্দির","🛕",""],["গির্জা","⛪",""],
+["ঘোড়া","🐎","ঘোড়ার"],["হরিণ","🦌",""],["কলস","🏺","কলসি,কলসী"],
+["মাইক","🎤","মাইক্রোফোন"],["ধান","🌾","ধানের শীষ,ধানের"],
+["গোলাপ","🌹","গোলাপ ফুল"],["শাপলা","🪷","শালুক"],["সূর্যমুখী","🌻",""],
+["ফুল","🌸",""],["গাছ","🌳","বৃক্ষ"],["পাতা","🍃",""],
+["তারা","⭐","তারকা"],["চাঁদ","🌙","চন্দ্র"],["সূর্য","☀️","সূর্যের"],
+["মেঘ","☁️",""],["আগুন","🔥","মশাল,শিখা"],["পানির ফোঁটা","💧","পানি,ফোঁটা"],
+["পাহাড়","⛰️",""],["সমুদ্র","🌊","ঢেউ,সাগর"],
+["কলা","🍌","কলার"],["কমলা","🍊","কমলালেবু"],["লেবু","🍋",""],
+["আঙুর","🍇",""],["তরমুজ","🍉",""],["নারিকেল","🥥","নারকেল,ডাব"],
+["নাশপাতি","🍐",""],["স্ট্রবেরি","🍓",""],["চেরি","🍒",""],
+["গাজর","🥕",""],["মরিচ","🌶️",""],["ভুট্টা","🌽",""],
+["গরু","🐄","গরুর"],["ছাগল","🐐",""],["ভেড়া","🐑","ভেড়ার"],
+["হাতি","🐘","হাতির"],["সিংহ","🦁",""],["বাঘ","🐅","বাঘের"],
+["কবুতর","🕊️","পায়রা"],["টিয়া","🦜","টিয়া পাখি"],["পাখি","🐦",""],
+["প্রজাপতি","🦋",""],["মৌমাছি","🐝","মৌমাছির"],["খরগোশ","🐇",""],
+["কুকুর","🐕",""],["বিড়াল","🐈","বিড়ালের"],["কচ্ছপ","🐢",""],
+["ব্যাঙ","🐸",""],["সাপ","🐍",""],["ময়ূর","🦚",""],["পেঁচা","🦉",""],
+["ঈগল","🦅",""],["উট","🐪","উটের"],["মহিষ","🐃",""],["শিয়াল","🦊",""],
+["ভালুক","🐻",""],
+["খাতা","📓",""],["পেন্সিল","✏️",""],["স্কেল","📏",""],
+["ব্যাগ","🎒",""],["জুতা","👟","জুতো"],["টুপি","🧢",""],
+["শার্ট","👕",""],["আয়না","🪞",""],["ঝাড়ু","🧹",""],
+["বালতি","🪣",""],["সাবান","🧼",""],["কাঁচি","✂️","কাচি"],
+["সুতা","🧵","সুঁই সুতা,সুই সুতা"],["হাঁড়ি","🍲","হাড়ি,পাতিল"],
+["কাপ","☕","চায়ের কাপ"],["থালা","🍽️","প্লেট"],["গ্লাস","🥛",""],
+["ঘণ্টা","🔔","ঘন্টা"],["হাতুড়ি","🔨",""],["কুড়াল","🪓","কুড়ালের"],
+["কোদাল","@spade",""],["লাঙল","@plough","লাঙ্গল"],["বড়শি","🎣","ছিপ"],
+["জাহাজ","🚢","জাহাজের"],["লঞ্চ","🛳️",""],["স্পিডবোট","🚤",""],
+["গাড়ি","🚗","প্রাইভেট কার,কার,মাইক্রোবাস,মাইক্রো"],
+["বাড়ি","🏠","ঘর,বাসা"],["দোকান","🏪",""],["দালান","🏢","ভবন"],
+["কারখানা","🏭",""],["টেনিস বল","🎾","টেনিস"],["ব্যাডমিন্টন","🏸",""],
+["দাবা","♟️","দাবার"],["ঘুড়ি","🪁","ঘুড়ির"],["ঢোল","🥁",""],
+["গিটার","🎸",""],["হাত","✋","হাতের"],["চোখ","👁️","চোখের"],
+["হৃদয়","❤️","মন,ভালোবাসা"],["টাকা","💵","টাকার"],["মুদ্রা","🪙","কয়েন"],
+["হীরা","💎","হীরার,হীরে"],["মুকুট","👑",""],["পতাকা","🚩",""],
+["বাতি","💡","বাল্ব,বৈদ্যুতিক বাতি"],["ইট","🧱","ইটের"],["সিঁড়ি","🪜","সিড়ি"],
+["ছুরি","🔪",""],["চামচ","🥄",""],["মানচিত্র","🗺️","ম্যাপ"],
+["ক্যালেন্ডার","📅",""],["চিঠি","✉️","খাম"],["উপহার","🎁",""],
+["বেলুন","🎈",""],["ক্যামেরা","📷",""],["রেডিও","📻",""],
+["নদী","🏞️","নদীর"],["মাঠ","🌿","সবুজ মাঠ"]
+];
+function normSymbol(s){
+  return String(s||"").toLowerCase()
+    .replace(/মার্কা|প্রতীক/g,"")
+    .replace(/[\s।,.\-_()'"“”‘’\/\\:;!?]+/g,"")
+    .replace(/ী/g,"ি").replace(/ূ/g,"ু").replace(/য়/g,"য").replace(/ড়/g,"ড").replace(/ঢ়/g,"ঢ");
+}
+var SYMBOL_INDEX=SYMBOLS.map(function(e){
+  return {name:e[0],icon:e[1],
+    keys:[e[0]].concat(e[2]?e[2].split(","):[]).map(normSymbol)};
+});
+function findSymbol(text){
+  var q=normSymbol(text);
+  if(!q)return null;
+  var i,j,e;
+  for(i=0;i<SYMBOL_INDEX.length;i++){
+    e=SYMBOL_INDEX[i];
+    for(j=0;j<e.keys.length;j++)if(e.keys[j]===q)return e;
+  }
+  /* "ফুটবল মার্কায় ভোট দিন"-এর মতো লেখা থেকেও প্রতীক খুঁজে নেওয়া;
+     সবচেয়ে লম্বা মিলটাই জেতে (গরুর গাড়ি > গাড়ি, বৈদ্যুতিক পাখা > পাখা) */
+  var best=null,bestLen=0;
+  for(i=0;i<SYMBOL_INDEX.length;i++){
+    e=SYMBOL_INDEX[i];
+    for(j=0;j<e.keys.length;j++){
+      var k=e.keys[j];
+      if(k.length>=2&&q.indexOf(k)>-1&&k.length>bestLen){best=e;bestLen=k.length}
+      else if(q.length>=3&&k.indexOf(q)>-1&&q.length>bestLen){best=e;bestLen=q.length}
+    }
+  }
+  return best;
+}
+/* এবারের ইউপি নির্বাচনে ইসির নির্ধারিত ৪২ প্রতীক, পদ অনুযায়ী
+   (নির্বাচন কমিশনের পরিপত্র-২, ১০ ডিসেম্বর ২০২৬) */
+var OFFICIAL_GROUPS=[
+ {title:"চেয়ারম্যান পদে",names:["কম্পিউটার","কলার ছড়ি","ঘণ্টা","ঘোড়া","চিংড়ি","জগ","টেবিল","টেবিল ঘড়ি","টেলিফোন","দালান","দোতলা বাস","পাগড়ি","বেবিট্যাক্সি","ময়ূর","মোবাইল ফোন","মোটরসাইকেল","মোড়া","রেল-ইঞ্জিন","সোফা","হাঁস"]},
+ {title:"সাধারণ মেম্বার পদে",names:["উট","কাপ-পিরিচ","ঘুড়ি","জাহাজ","টিউবওয়েল","টর্চলাইট","ট্রাক্টর","তালা","ফুটবল","বৈদ্যুতিক পাখা","বৈদ্যুতিক বাল্ব","মোরগ"]},
+ {title:"সংরক্ষিত মহিলা মেম্বার পদে",names:["আলমিরা","কলস","ড্রেসিং টেবিল","পালকি","ফলের ঝুড়ি","মাইক","সেলাই মেশিন","সূর্যমুখী ফুল","হরিণ","হেলিকপ্টার"]}
+];
+var EMOJI='"Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif';
+/* emoji নেই এমন প্রতীকের ছবি হাতে আঁকা — (c, কেন্দ্র x, কেন্দ্র y, মাপ, রঙ) */
+function drawSymbolIcon(c,icon,x,y,s,color){
+  if(icon.charAt(0)!=="@"){
+    c.save();c.font=s+"px "+EMOJI;c.textAlign="center";c.textBaseline="middle";
+    c.fillText(icon,x,y+s*0.04);c.restore();return;
+  }
+  c.save();c.translate(x,y);c.scale(s/100,s/100);
+  c.strokeStyle=color;c.fillStyle=color;c.lineWidth=6;c.lineCap="round";c.lineJoin="round";
+  var kind=icon.slice(1),i,a;
+  if(kind==="jackfruit"){
+    c.save();c.rotate(-0.5);
+    c.fillStyle="#7d9b2a";c.beginPath();c.ellipse(0,4,30,42,0,0,Math.PI*2);c.fill();
+    c.fillStyle="#5c7419";
+    for(i=0;i<26;i++){a=i*2.4;var rx=Math.cos(a)*((i*37)%22),ry=Math.sin(a)*((i*53)%34);
+      c.beginPath();c.arc(rx,4+ry,3.4,0,Math.PI*2);c.fill()}
+    c.restore();
+    c.strokeStyle="#6b4a1f";c.lineWidth=8;c.beginPath();c.moveTo(16,-34);c.quadraticCurveTo(26,-48,36,-50);c.stroke();
+  }else if(kind==="table"){
+    c.fillRect(-44,-26,88,11);
+    c.fillRect(-38,-15,9,52);c.fillRect(29,-15,9,52);
+    c.fillRect(-38,20,76,7);
+  }else if(kind==="fan"){
+    c.beginPath();c.arc(0,-8,40,0,Math.PI*2);c.stroke();
+    for(i=0;i<3;i++){c.save();c.translate(0,-8);c.rotate(i*Math.PI*2/3);
+      c.beginPath();c.ellipse(0,-19,11,19,0.5,0,Math.PI*2);c.fill();c.restore()}
+    c.beginPath();c.arc(0,-8,8,0,Math.PI*2);c.fill();
+    c.beginPath();c.moveTo(0,32);c.lineTo(0,44);c.stroke();
+    c.beginPath();c.moveTo(-22,48);c.lineTo(22,48);c.stroke();
+  }else if(kind==="handfan"){
+    c.beginPath();c.moveTo(0,18);c.arc(0,18,44,Math.PI*1.08,Math.PI*1.92);c.closePath();c.fill();
+    c.save();c.globalAlpha=.35;c.strokeStyle="#000";
+    for(i=0;i<5;i++){a=Math.PI*(1.16+i*0.17);
+      c.beginPath();c.moveTo(0,18);c.lineTo(Math.cos(a)*42,18+Math.sin(a)*42);c.stroke()}
+    c.restore();
+    c.lineWidth=9;c.beginPath();c.moveTo(0,18);c.lineTo(0,48);c.stroke();
+  }else if(kind==="rickshaw"){
+    c.lineWidth=5.5;
+    c.beginPath();c.arc(-30,34,13,0,Math.PI*2);c.stroke();
+    c.beginPath();c.arc(34,34,13,0,Math.PI*2);c.stroke();
+    c.beginPath();c.moveTo(-30,34);c.lineTo(-6,8);c.lineTo(20,8);c.lineTo(34,34);c.stroke();
+    c.fillRect(-34,-4,44,11);                       /* যাত্রীর আসন */
+    c.beginPath();c.arc(-12,-4,27,Math.PI,Math.PI*1.72);c.stroke();  /* হুড */
+    c.beginPath();c.moveTo(-39,-4);c.lineTo(-39,7);c.stroke();
+    c.beginPath();c.moveTo(20,8);c.lineTo(28,-16);c.stroke();
+    c.beginPath();c.moveTo(18,-18);c.lineTo(38,-18);c.stroke();       /* হ্যান্ডেল */
+    c.beginPath();c.arc(2,34,7,0,Math.PI*2);c.stroke();               /* প্যাডেল */
+  }else if(kind==="bullock"){
+    c.lineWidth=5.5;
+    c.beginPath();c.arc(-16,30,17,0,Math.PI*2);c.stroke();            /* বড় চাকা */
+    c.beginPath();c.arc(-16,30,4,0,Math.PI*2);c.fill();
+    c.fillRect(-46,-16,58,9);                                          /* গাড়ির পাটাতন */
+    c.beginPath();c.moveTo(-46,-16);c.lineTo(-40,-34);c.lineTo(4,-34);c.lineTo(12,-16);c.stroke();
+    c.beginPath();c.moveTo(-16,30);c.lineTo(-16,-7);c.stroke();
+    c.beginPath();c.moveTo(12,-12);c.lineTo(34,-4);c.stroke();        /* জোয়ালের বাঁশ */
+    c.beginPath();c.ellipse(36,-16,15,10,-0.35,0,Math.PI*2);c.fill(); /* গরুর মাথা */
+    c.lineWidth=5;c.beginPath();c.moveTo(28,-24);c.quadraticCurveTo(24,-36,14,-38);c.stroke();
+    c.beginPath();c.moveTo(42,-25);c.quadraticCurveTo(44,-38,54,-40);c.stroke(); /* শিং */
+  }else if(kind==="spade"){
+    c.lineWidth=9;c.beginPath();c.moveTo(30,-44);c.lineTo(-8,10);c.stroke();
+    c.beginPath();c.moveTo(-8,6);c.lineTo(-38,20);c.lineTo(-22,46);c.lineTo(6,30);c.closePath();c.fill();
+  }else if(kind==="plough"){
+    c.lineWidth=8;
+    c.beginPath();c.moveTo(-40,38);c.lineTo(16,-6);c.stroke();        /* ফলা থেকে বাঁশ */
+    c.beginPath();c.moveTo(16,-6);c.lineTo(16,-40);c.stroke();        /* হাতল */
+    c.beginPath();c.moveTo(-40,38);c.lineTo(-8,38);c.lineTo(-24,12);c.closePath();c.fill();
+    c.beginPath();c.moveTo(-6,44);c.lineTo(44,44);c.stroke();         /* মাটির রেখা */
+  }else if(kind==="jug"){
+    c.beginPath();c.moveTo(-14,-42);c.lineTo(16,-42);c.lineTo(20,-28);
+    c.quadraticCurveTo(38,-12,34,16);c.quadraticCurveTo(30,42,4,46);
+    c.lineTo(-16,46);c.quadraticCurveTo(-34,40,-34,12);
+    c.quadraticCurveTo(-34,-14,-18,-28);c.closePath();c.fill();
+    c.lineWidth=8;c.beginPath();c.arc(38,-2,17,-1.2,1.5);c.stroke();  /* হাতল */
+    c.save();c.globalAlpha=.28;c.fillStyle="#fff";
+    c.beginPath();c.ellipse(-16,6,7,26,0.15,0,Math.PI*2);c.fill();c.restore();
+  }else if(kind==="doublebus"){
+    c.lineWidth=5.5;
+    rr(c,-46,-42,92,72,10);c.stroke();
+    c.beginPath();c.moveTo(-46,-8);c.lineTo(46,-8);c.stroke();        /* দুই তলার ভাগ */
+    for(i=0;i<4;i++){c.strokeRect(-38+i*21,-34,15,18);c.strokeRect(-38+i*21,0,15,18)}
+    c.beginPath();c.arc(-27,36,11,0,Math.PI*2);c.stroke();
+    c.beginPath();c.arc(27,36,11,0,Math.PI*2);c.stroke();
+    c.beginPath();c.arc(-27,36,3.5,0,Math.PI*2);c.fill();
+    c.beginPath();c.arc(27,36,3.5,0,Math.PI*2);c.fill();
+  }else if(kind==="mora"){
+    c.beginPath();c.ellipse(0,-26,40,13,0,0,Math.PI*2);c.fill();      /* বসার জায়গা */
+    c.lineWidth=7;
+    c.beginPath();c.moveTo(-30,-18);c.lineTo(-36,44);c.stroke();
+    c.beginPath();c.moveTo(30,-18);c.lineTo(36,44);c.stroke();
+    c.beginPath();c.moveTo(-13,-14);c.lineTo(-15,44);c.stroke();
+    c.beginPath();c.moveTo(13,-14);c.lineTo(15,44);c.stroke();
+    c.lineWidth=5;c.beginPath();c.moveTo(-34,22);c.lineTo(34,22);c.stroke();
+  }else if(kind==="almirah"){
+    c.lineWidth=5.5;c.strokeRect(-34,-46,68,92);
+    c.beginPath();c.moveTo(0,-46);c.lineTo(0,46);c.stroke();          /* দুই পাল্লা */
+    c.strokeRect(-27,-38,20,32);c.strokeRect(7,-38,20,32);
+    c.strokeRect(-27,2,20,36);c.strokeRect(7,2,20,36);
+    c.beginPath();c.arc(-6,0,3.6,0,Math.PI*2);c.fill();
+    c.beginPath();c.arc(6,0,3.6,0,Math.PI*2);c.fill();
+  }else if(kind==="dressing"){
+    c.lineWidth=5.5;
+    c.beginPath();c.ellipse(0,-24,24,25,0,0,Math.PI*2);c.stroke();    /* আয়না */
+    c.save();c.globalAlpha=.3;c.beginPath();c.moveTo(-13,-38);c.lineTo(6,-12);c.stroke();c.restore();
+    c.fillRect(-42,8,84,10);                                           /* টেবিল */
+    c.fillRect(-38,18,8,28);c.fillRect(30,18,8,28);
+    c.strokeRect(-16,20,32,13);                                        /* ড্রয়ার */
+    c.beginPath();c.arc(0,26.5,3,0,Math.PI*2);c.fill();
+  }else if(kind==="palki"){
+    c.lineWidth=7;c.beginPath();c.moveTo(-50,-30);c.lineTo(50,-30);c.stroke(); /* বাঁশ */
+    c.lineWidth=5;
+    c.beginPath();c.moveTo(-28,-30);c.lineTo(-28,-12);c.stroke();
+    c.beginPath();c.moveTo(28,-30);c.lineTo(28,-12);c.stroke();
+    c.beginPath();c.moveTo(-36,-12);c.quadraticCurveTo(0,-30,36,-12);
+    c.lineTo(30,26);c.quadraticCurveTo(0,40,-30,26);c.closePath();c.fill();
+    c.save();c.globalAlpha=.35;c.strokeStyle="#fff";
+    c.beginPath();c.moveTo(-18,-14);c.lineTo(-14,28);c.stroke();
+    c.beginPath();c.moveTo(18,-14);c.lineTo(14,28);c.stroke();c.restore();
+  }else if(kind==="sewing"){
+    c.lineWidth=6;
+    c.beginPath();c.moveTo(-40,34);c.lineTo(42,34);c.stroke();        /* ভিত্তি */
+    c.beginPath();c.moveTo(30,34);c.lineTo(30,-26);c.lineTo(-30,-26);c.lineTo(-30,2);c.stroke();
+    c.beginPath();c.moveTo(-30,2);c.lineTo(-18,2);c.lineTo(-18,-14);c.lineTo(14,-14);c.lineTo(14,34);c.stroke();
+    c.beginPath();c.arc(40,-8,13,0,Math.PI*2);c.stroke();             /* চাকা */
+    c.lineWidth=4.5;c.beginPath();c.moveTo(-24,2);c.lineTo(-24,28);c.stroke(); /* সুঁই */
+    c.beginPath();c.arc(-6,-33,6,0,Math.PI*2);c.fill();               /* সুতার রিল */
+  }else if(kind==="tubewell"){
+    c.lineWidth=8;
+    c.beginPath();c.moveTo(0,46);c.lineTo(0,-24);c.stroke();          /* পাইপ */
+    c.beginPath();c.moveTo(0,-24);c.quadraticCurveTo(0,-38,16,-38);c.lineTo(30,-38);c.stroke();
+    c.beginPath();c.moveTo(30,-38);c.lineTo(30,-24);c.stroke();       /* মুখ */
+    c.lineWidth=7;c.beginPath();c.moveTo(-4,-18);c.lineTo(-40,-40);c.stroke(); /* হাতল */
+    c.beginPath();c.arc(-42,-41,5,0,Math.PI*2);c.fill();
+    c.lineWidth=5;c.beginPath();c.moveTo(-20,46);c.lineTo(20,46);c.stroke();
+    c.save();c.globalAlpha=.55;c.lineWidth=4;
+    c.beginPath();c.moveTo(30,-14);c.lineTo(30,6);c.stroke();c.restore(); /* পানি */
+  }else if(kind==="cup"){
+    c.beginPath();c.moveTo(-34,-24);c.lineTo(26,-24);
+    c.quadraticCurveTo(24,10,-4,14);c.quadraticCurveTo(-32,10,-34,-24);c.closePath();c.fill();
+    c.lineWidth=7;c.beginPath();c.arc(34,-8,13,-1.3,1.4);c.stroke(); /* কাপের হাতল */
+    c.beginPath();c.ellipse(-2,30,44,10,0,0,Math.PI*2);c.fill();      /* পিরিচ */
+    c.save();c.globalAlpha=.5;c.lineWidth=4.5;
+    c.beginPath();c.moveTo(-16,-36);c.quadraticCurveTo(-10,-44,-16,-50);c.stroke();
+    c.beginPath();c.moveTo(4,-36);c.quadraticCurveTo(10,-44,4,-50);c.stroke();c.restore();
+  }
+  c.restore();
+}
+
 function data(){
   var p=PRESETS[state.purpose];
+  var symbol=$("pSymbol").value.trim();
+  var found=findSymbol(symbol);
   return {
     name:$("pName").value.trim()||"আপনার নাম",
     title:$("pTitle").value.trim()||p.titleDef,
     headline:$("pHeadline").value.trim()||p.headline,
     address:$("pAddress").value.trim()||"আপনার এলাকা, জেলা",
-    symbol:$("pSymbol").value.trim(),
+    symbol:symbol,
+    symbolName:found?found.name:symbol,
+    symbolIcon:found?found.icon:null,
     phone:$("pPhone").value.trim()
   };
 }
@@ -2157,23 +2532,25 @@ function pill(c,cx,y,text,bg,fg,border,withPin,size){
   c.fillText(text,tx,y+h/2+2);
   return h;
 }
-var SYMBOL_ICONS={"আনারস":"🍍","চশমা":"👓","মোরগ":"🐓","হাঁস":"🦆","ফুটবল":"⚽","ক্রিকেট ব্যাট":"🏏","ব্যাট":"🏏","তালা":"🔒","চাবি":"🔑","ছাতা":"☂️","বই":"📖","কলম":"🖊️","ঘড়ি":"🕐","আপেল":"🍎","আম":"🥭","কাঁঠাল":"🍈","মাছ":"🐟","নৌকা":"⛵","গরুর গাড়ি":"🛒","রিকশা":"🛺","টেবিল":"🪑","চেয়ার":"🪑","খাট":"🛏️","দরজা":"🚪","জানালা":"🪟","হারিকেন":"🏮","মোমবাতি":"🕯️","টর্চ":"🔦","বৈদ্যুতিক পাখা":"🌀","পাখা":"🌀","টেলিভিশন":"📺","মোবাইল ফোন":"📱","মোবাইল":"📱","কম্পিউটার":"💻","সাইকেল":"🚲","মোটরসাইকেল":"🏍️","বাস":"🚌","ট্রাক":"🚚","ট্রেন":"🚆","উড়োজাহাজ":"✈️","হেলিকপ্টার":"🚁","সেতু":"🌉","রাস্তা":"🛣️","স্কুল":"🏫","হাসপাতাল":"🏥","মসজিদ":"🕌","মন্দির":"🛕","গির্জা":"⛪","গোলাপ":"🌹","শাপলা":"🪷","সূর্য":"☀️","চাঁদ":"🌙","তারা":"⭐","হাত":"✋","কবুতর":"🕊️","ঘোড়া":"🐴","গরু":"🐄","ছাগল":"🐐","হাতি":"🐘","সিংহ":"🦁","বাঘ":"🐅","হরিণ":"🦌","প্রজাপতি":"🦋","মৌমাছি":"🐝","কলা":"🍌","কমলা":"🍊","আঙুর":"🍇","তরমুজ":"🍉","লিচু":"🍒","নারকেল":"🥥","ধান":"🌾","গম":"🌾","ভুট্টা":"🌽","আলু":"🥔","বেগুন":"🍆","মরিচ":"🌶️","পেঁয়াজ":"🧅","রসুন":"🧄","ডিম":"🥚","দুধ":"🥛","চা":"🍵","কফি":"☕","কেক":"🎂","বেলুন":"🎈","পতাকা":"🚩","ঘণ্টা":"🔔","কাঁচি":"✂️","হাতুড়ি":"🔨","কুড়াল":"🪓","কোদাল":"⛏️","লাঙল":"🚜","ট্রাক্টর":"🚜","নোঙর":"⚓","চাকা":"🛞","বল":"🏀","ক্রিকেট বল":"🏏","টেনিস":"🎾","ব্যাডমিন্টন":"🏸","দাবা":"♟️","তাস":"🃏","গিটার":"🎸","ঢোল":"🥁","বাঁশি":"🪈","হারমোনিয়াম":"🎹","মাইক":"🎤","ক্যামেরা":"📷","টেলিফোন":"☎️","চিঠি":"✉️","খাম":"✉️","ব্যাগ":"👜","জুতা":"👞","টুপি":"🧢","শাড়ি":"🥻","পাঞ্জাবি":"👕","আংটি":"💍","মুকুট":"👑","হীরা":"💎","টাকা":"💵","কয়েন":"🪙","ব্যাংক":"🏦","দোকান":"🏪","বাজার":"🏬","বাড়ি":"🏠","ঘর":"🏠","গাছ":"🌳","পাহাড়":"⛰️","নদী":"🏞️","সমুদ্র":"🌊","মেঘ":"☁️","বৃষ্টি":"🌧️","আগুন":"🔥","বিদ্যুৎ":"⚡","বাতি":"💡","ল্যাম্প":"💡"};
-function symbolIcon(name){if(!name)return "";name=name.trim();if(SYMBOL_ICONS[name])return SYMBOL_ICONS[name];for(var k in SYMBOL_ICONS){if(name.indexOf(k)>-1)return SYMBOL_ICONS[k]}return ""}
 function symbolBadge(c,x,y,d,bg,fg,ring){
   if(!d.symbol)return;
-  var R=86;
+  var R=d.symbolIcon?96:86;
   c.save();
   c.shadowColor="rgba(0,0,0,.35)";c.shadowBlur=18;c.shadowOffsetY=6;
   c.fillStyle=bg;c.beginPath();c.arc(x,y,R,0,Math.PI*2);c.fill();
   c.shadowColor="transparent";
   c.strokeStyle=ring;c.lineWidth=4;c.beginPath();c.arc(x,y,R-7,0,Math.PI*2);c.stroke();
   c.fillStyle=fg;c.textAlign="center";c.textBaseline="middle";
-  var ic=symbolIcon(d.symbol);
-  if(ic){c.font="92px sans-serif";c.fillText(ic,x,y-8);
-    var s2=fit(c,d.symbol,R*1.55,34,900,SERIF,20);setFont(c,900,s2,SERIF);c.fillText(d.symbol,x,y+58);
-  }else{setFont(c,700,27,SANS);c.globalAlpha=.85;c.fillText("প্রতীক",x,y-34);c.globalAlpha=1;
-  var s=fit(c,d.symbol,R*1.55,52,900,SERIF,28);
-  setFont(c,900,s,SERIF);c.fillText(d.symbol,x,y+22);}
+  if(d.symbolIcon){
+    /* প্রতীকের ছবি বড় করে, নিচে নাম */
+    drawSymbolIcon(c,d.symbolIcon,x,y-17,102,fg);
+    var ns=fit(c,d.symbolName,R*1.5,37,800,SERIF,24);
+    setFont(c,800,ns,SERIF);c.fillStyle=fg;c.fillText(d.symbolName,x,y+62);
+  }else{
+    setFont(c,700,27,SANS);c.globalAlpha=.85;c.fillText("প্রতীক",x,y-34);c.globalAlpha=1;
+    var s=fit(c,d.symbol,R*1.55,52,900,SERIF,28);
+    setFont(c,900,s,SERIF);c.fillText(d.symbol,x,y+22);
+  }
   c.restore();
 }
 function brand(c,W,H,color){
@@ -2285,11 +2662,16 @@ var TEMPLATES=[
   al.forEach(function(l,i){c.fillText(l,tx+50,y+i*50)});
   y+=al.length*50+(st?36:26);
   if(d.symbol){
-    setFont(c,700,38,SANS);
-    var sw=c.measureText("প্রতীক: "+d.symbol).width+58;
-    rr(c,tx,y,Math.min(sw,tw),68,34);c.fillStyle="#0a1e33";c.fill();
-    c.fillStyle="#e3c878";c.fillText("প্রতীক: "+(symbolIcon(d.symbol)?symbolIcon(d.symbol)+" ":"")+d.symbol,tx+29,y+36);
-    y+=92;
+    var symText="প্রতীক: "+d.symbolName;
+    var symSize=fit(c,symText,tw-(d.symbolIcon?128:58),38,700,SANS,26);
+    setFont(c,700,symSize,SANS);
+    var sw=c.measureText(symText).width+(d.symbolIcon?128:58);
+    var pillH=d.symbolIcon?88:68;
+    rr(c,tx,y,Math.min(sw,tw),pillH,pillH/2);c.fillStyle="#0a1e33";c.fill();
+    if(d.symbolIcon)drawSymbolIcon(c,d.symbolIcon,tx+46,y+pillH/2,62,"#e3c878");
+    c.fillStyle="#e3c878";c.textAlign="left";c.textBaseline="middle";
+    c.fillText(symText,tx+(d.symbolIcon?88:29),y+pillH/2+2);
+    y+=pillH+24;
   }
   if(d.phone){setFont(c,700,40,SANS);c.fillStyle="#0a1e33";c.fillText(toBn(d.phone),tx,y+20)}
   c.fillStyle="#8a7a55";setFont(c,600,26,SANS);c.fillText("প্রচারণা ডেস্ক",tx,H-56);
@@ -2412,7 +2794,184 @@ function drawThumbs(){
 var thumbTimer=null;
 function refresh(withThumbs){
   draw();
+  updateSymbolPreview();
   if(withThumbs){clearTimeout(thumbTimer);thumbTimer=setTimeout(drawThumbs,260)}
+}
+
+/* ---------- প্রতীক বাছাই: dropdown তালিকা ----------
+   ঘরের ডানদিকের নিচের চিহ্নে চাপ দিলে সব প্রতীক নাম-ছবিসহ
+   একের পর এক dropdown তালিকায় আসে; নামে চাপ দিলে ঘরে ও
+   পোস্টারে বসে। ঘরে নিজে নাম লিখলেও ছবি বসে, আর লেখার
+   সঙ্গে মেলা নামগুলো তালিকায় ছেঁকে দেখায়। তালিকা বন্ধ
+   থাকলে পুরো ঘর ভরে থাকে না। */
+var symbolBtns=[],lastPreviewKey=null,symbolOpen=false;
+function setSymbolOpen(open){
+  symbolOpen=open;
+  $("symbolDropdown").hidden=!open;
+  $("symbolArrow").setAttribute("aria-expanded",open?"true":"false");
+  $("symbolArrow").setAttribute("aria-label",
+    open?"প্রতীকের তালিকা বন্ধ করুন":"সব প্রতীকের তালিকা খুলুন");
+  $("pSymbol").setAttribute("aria-expanded",open?"true":"false");
+}
+function filterSymbolRows(query){
+  var q=normSymbol(query),any=false;
+  symbolBtns.forEach(function(b){
+    var show=!q||b._entry.keys.some(function(k){return k.indexOf(q)>-1});
+    b.hidden=!show;if(show)any=true;
+  });
+  symbolGroupEls.forEach(function(g){
+    g.sec.hidden=!Array.prototype.some.call(
+      g.sec.querySelectorAll(".symbol-row"),function(r){return !r.hidden});
+  });
+  $("symbolNone").hidden=any;
+  return any;
+}
+function openSymbolDropdown(showAll){
+  /* চিহ্নে চাপ দিলে পুরো তালিকা; লিখলে মেলা নামগুলোই */
+  filterSymbolRows(showAll?"":$("pSymbol").value);
+  setSymbolOpen(true);
+  var dd=$("symbolDropdown");
+  if(showAll&&symbolFilter!==null&&symbolGroupEls[symbolFilter]){
+    /* পদ বেছে থাকলে সেই পদের প্রতীক থেকে তালিকা শুরু হয়,
+       বাকি সব প্রতীকও নিচে পরপর থাকে — কারওটা বাদ নয় */
+    dd.scrollTop=symbolGroupEls[symbolFilter].sec.offsetTop;
+  }else if(showAll){
+    var cur=dd.querySelector('.symbol-row[aria-pressed="true"]');
+    dd.scrollTop=cur?Math.max(0,cur.offsetTop-dd.clientHeight/2):0;
+  }else dd.scrollTop=0;
+}
+function selectSymbol(e){
+  $("pSymbol").value=e.name;
+  $("pSymbol").dataset.synced="";
+  var cand=$("candSymbol");
+  if(cand){cand.value=e.name;cand.dispatchEvent(new Event("input",{bubbles:true}))}
+  var ord=$("oSymbol");
+  if(ord)ord.value=e.name;
+  setSymbolOpen(false);
+  refresh(true);
+  /* ঘরে নাম আর ছবি বসেছে দেখা যাবে — মোবাইলে কিবোর্ড খুলে
+     পোস্টার ঢেকে ফেলা যাবে না বলে ঘরে ফোকাস দেওয়া হয় না */
+  if(document.activeElement)document.activeElement.blur();
+}
+function symbolButton(e){
+  var b=document.createElement("button");
+  b.type="button";b.className="symbol-row";
+  b.setAttribute("role","option");
+  b.setAttribute("aria-pressed","false");
+  b.setAttribute("aria-selected","false");
+  b.setAttribute("aria-label","প্রতীক: "+e.name);
+  b.dataset.name=e.name;b._entry=e;
+  var ic=document.createElement("span");ic.className="sg-ic";ic.setAttribute("aria-hidden","true");
+  if(e.icon.charAt(0)==="@"){
+    var cv=document.createElement("canvas");cv.width=84;cv.height=84;
+    cv.style.width="42px";cv.style.height="42px";
+    drawSymbolIcon(cv.getContext("2d"),e.icon,42,42,74,"#7d5f16");
+    ic.appendChild(cv);
+  }else ic.textContent=e.icon;
+  var nm=document.createElement("span");nm.className="sg-name";nm.textContent=e.name;
+  var ck=document.createElement("span");ck.className="sg-check";
+  ck.setAttribute("aria-hidden","true");ck.textContent="✓";
+  b.appendChild(ic);b.appendChild(nm);b.appendChild(ck);
+  b.addEventListener("click",function(){selectSymbol(e)});
+  b.addEventListener("keydown",function(ev){
+    if(ev.key!=="ArrowDown"&&ev.key!=="ArrowUp")return;
+    ev.preventDefault();
+    var rows=symbolBtns.filter(function(r){return !r.hidden});
+    var i=rows.indexOf(b),next=rows[i+(ev.key==="ArrowDown"?1:-1)];
+    if(next)next.focus();else if(ev.key==="ArrowUp")$("pSymbol").focus();
+  });
+  symbolBtns.push(b);
+  return b;
+}
+var symbolGroupEls=[],symbolFilter=null;
+function bnNum(n){return String(n).replace(/\d/g,function(d){return "০১২৩৪৫৬৭৮৯"[d]})}
+/* পদ বাছলে dropdown তালিকা সেই পদের প্রতীক থেকে শুরু হয়;
+   সব প্রতীকই তালিকায় থাকে। একই বোতামে আবার চাপ দিলে
+   তালিকা একদম শুরু থেকে খোলে। */
+function applySymbolFilter(){
+  document.querySelectorAll(".post-btn").forEach(function(b){
+    b.setAttribute("aria-pressed",
+      symbolFilter!==null&&Number(b.dataset.post)===symbolFilter?"true":"false");
+  });
+}
+function buildSymbolPicker(){
+  var wrap=$("symbolGroups");
+  var byName={};
+  SYMBOL_INDEX.forEach(function(e){byName[e.name]=e});
+  var official={};
+  var groups=OFFICIAL_GROUPS.map(function(g){
+    return {title:g.title,entries:g.names.map(function(n){
+      official[n]=1;return byName[n];
+    }).filter(Boolean)};
+  });
+  /* ইউপির বাইরের নির্বাচনের প্রতীকও একই তালিকায় — কারওটা বাদ নয় */
+  groups.push({title:"আরও প্রতীক (অন্য নির্বাচনের)",
+    entries:SYMBOL_INDEX.filter(function(e){return !official[e.name]})});
+  groups.forEach(function(g,i){
+    var sec=document.createElement("div");sec.className="symbol-group";
+    var h=document.createElement("h4");
+    h.textContent=g.title+" ";
+    var cnt=document.createElement("span");cnt.className="cnt";
+    cnt.textContent=bnNum(g.entries.length)+"টি";
+    h.appendChild(cnt);sec.appendChild(h);
+    g.entries.forEach(function(e){sec.appendChild(symbolButton(e))});
+    wrap.appendChild(sec);
+    symbolGroupEls.push({sec:sec,idx:i});
+  });
+  $("symbolArrow").addEventListener("click",function(){
+    if(symbolOpen)setSymbolOpen(false);else openSymbolDropdown(true);
+  });
+  /* ঘরে লিখলেই মেলা নামগুলো তালিকায় আসে, নাম মিললে ছবিও বসে */
+  $("pSymbol").addEventListener("input",function(){
+    if(this.value.trim())openSymbolDropdown(false);
+    else setSymbolOpen(false);
+  });
+  $("pSymbol").addEventListener("keydown",function(ev){
+    if(ev.key==="ArrowDown"){
+      ev.preventDefault();
+      if(!symbolOpen)openSymbolDropdown(true);
+      var first=symbolBtns.filter(function(r){return !r.hidden})[0];
+      if(first)first.focus();
+    }else if(ev.key==="Escape"&&symbolOpen){
+      ev.preventDefault();setSymbolOpen(false);
+    }
+  });
+  document.addEventListener("click",function(ev){
+    if(symbolOpen&&!ev.target.closest(".symbol-control"))setSymbolOpen(false);
+  });
+  document.addEventListener("keydown",function(ev){
+    if(ev.key==="Escape"&&symbolOpen){setSymbolOpen(false);$("pSymbol").focus()}
+  });
+  applySymbolFilter();
+}
+function updateSymbolPreview(){
+  var text=$("pSymbol").value.trim();
+  var found=findSymbol(text);
+  var key=(found?found.name:"")+"|"+text;
+  symbolBtns.forEach(function(b){
+    var on=!!(found&&b.dataset.name===found.name);
+    b.setAttribute("aria-pressed",on?"true":"false");
+    b.setAttribute("aria-selected",on?"true":"false");
+  });
+  if(key===lastPreviewKey)return;
+  lastPreviewKey=key;
+  var ic=$("symbolPreviewIcon"),tx=$("symbolPreviewText");
+  ic.innerHTML="";
+  if(found){
+    if(found.icon.charAt(0)==="@"){
+      var cv=document.createElement("canvas");cv.width=88;cv.height=88;
+      cv.style.width="44px";cv.style.height="44px";
+      drawSymbolIcon(cv.getContext("2d"),found.icon,44,44,78,"#7d5f16");
+      ic.appendChild(cv);
+    }else ic.textContent=found.icon;
+    tx.innerHTML="<b>‘"+found.name+"’</b> প্রতীক বসেছে — ঘরে আর পোস্টারে ছবিসহ দেখুন। বদলাতে ডানদিকের নিচের চিহ্নটায় চাপ দিয়ে তালিকা থেকে বাছুন, অথবা ঘরে অন্য নাম লিখুন।";
+  }else if(text){
+    ic.textContent="✎";
+    tx.innerHTML="‘"+text.replace(/[<>&"]/g,"")+"’ নামের ছবি তালিকায় নেই — পোস্টারে নামটাই বসবে। ডানদিকের চিহ্নে চাপ দিয়ে তালিকার নামে চাপ দিলে ছবিসহ বসবে।";
+  }else{
+    ic.textContent="⚽";
+    tx.textContent="ডানদিকের নিচের চিহ্নটায় চাপ দিলে সব প্রতীক নাম-ছবিসহ একের পর এক আসবে — নামে চাপ দিলেই ঘরে ও পোস্টারে বসবে। ঘরে নাম লিখলেও ছবি বসবে।";
+  }
 }
 function setStatus(msg,kind){
   var s=$("posterStatus");s.textContent=msg;
@@ -2423,6 +2982,41 @@ function setStatus(msg,kind){
 ["pName","pTitle","pHeadline","pAddress","pSymbol","pPhone"].forEach(function(id){
   $(id).addEventListener("input",function(){refresh(true)});
 });
+/* পদ বাছাই: বোতামে চাপ দিলেই পদ বসে, আর প্রতীকের dropdown
+   তালিকা সেই পদের প্রতীক থেকে শুরু হয় */
+document.querySelectorAll(".post-btn").forEach(function(b){
+  b.addEventListener("click",function(){
+    var idx=Number(b.dataset.post);
+    $("pTitle").value=b.dataset.title;
+    var candPost=$("candPost");
+    if(candPost){candPost.value=b.dataset.title;
+      candPost.dispatchEvent(new Event("input",{bubbles:true}))}
+    symbolFilter=symbolFilter===idx?null:idx;
+    applySymbolFilter();
+    refresh(true);
+  });
+});
+/* তৈরি স্লোগান এক চাপে */
+function syncSloganChips(){
+  var cur=$("pHeadline").value.trim();
+  document.querySelectorAll(".chip[data-slogan]").forEach(function(c){
+    c.setAttribute("aria-pressed",c.dataset.slogan===cur?"true":"false");
+  });
+}
+document.querySelectorAll(".chip[data-slogan]").forEach(function(c){
+  c.addEventListener("click",function(){
+    $("pHeadline").value=c.dataset.slogan;
+    syncSloganChips();
+    refresh(true);
+  });
+});
+$("pHeadline").addEventListener("input",syncSloganChips);
+/* নমুনা নাম-ঠিকানা এক চাপে — দেখে নিজেরটা লিখে বদলে নেওয়া যায় */
+$("sampleFill").addEventListener("click",function(){
+  $("pName").value="মোঃ আব্দুল করিম";
+  $("pAddress").value="৭ নং ওয়ার্ড, গাড়ীদহ ইউনিয়ন, শেরপুর, বগুড়া";
+  refresh(true);
+});
 $("pPurpose").addEventListener("change",function(){
   state.purpose=this.value;
   var p=PRESETS[state.purpose];
@@ -2431,6 +3025,11 @@ $("pPurpose").addEventListener("change",function(){
   }
   lastPresetHeadline=p.headline;
   $("pTitle").placeholder=p.titlePh;
+  /* নমুনা ফুটবল শুধু নির্বাচনী পোস্টারেই থাকবে */
+  var sym=$("pSymbol");
+  if(state.purpose!=="election"&&sym.value.trim()==="ফুটবল"&&sym.dataset.synced==="1")sym.value="";
+  if(state.purpose==="election"&&!sym.value.trim()){sym.value="ফুটবল";sym.dataset.synced="1"}
+  syncSloganChips();
   refresh(true);
 });
 function setFormat(f){
@@ -2545,7 +3144,8 @@ if(navigator.canShare&&navigator.share){
 }
 
 /* ---------- init ---------- */
-buildThumbs();draw();
+buildSymbolPicker();
+buildThumbs();draw();updateSymbolPreview();
 if(document.fonts&&document.fonts.ready){
   document.fonts.ready.then(function(){refresh(true)});
 }
