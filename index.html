@@ -2157,6 +2157,8 @@ function pill(c,cx,y,text,bg,fg,border,withPin,size){
   c.fillText(text,tx,y+h/2+2);
   return h;
 }
+var SYMBOL_ICONS={"আনারস":"🍍","চশমা":"👓","মোরগ":"🐓","হাঁস":"🦆","ফুটবল":"⚽","ক্রিকেট ব্যাট":"🏏","ব্যাট":"🏏","তালা":"🔒","চাবি":"🔑","ছাতা":"☂️","বই":"📖","কলম":"🖊️","ঘড়ি":"🕐","আপেল":"🍎","আম":"🥭","কাঁঠাল":"🍈","মাছ":"🐟","নৌকা":"⛵","গরুর গাড়ি":"🛒","রিকশা":"🛺","টেবিল":"🪑","চেয়ার":"🪑","খাট":"🛏️","দরজা":"🚪","জানালা":"🪟","হারিকেন":"🏮","মোমবাতি":"🕯️","টর্চ":"🔦","বৈদ্যুতিক পাখা":"🌀","পাখা":"🌀","টেলিভিশন":"📺","মোবাইল ফোন":"📱","মোবাইল":"📱","কম্পিউটার":"💻","সাইকেল":"🚲","মোটরসাইকেল":"🏍️","বাস":"🚌","ট্রাক":"🚚","ট্রেন":"🚆","উড়োজাহাজ":"✈️","হেলিকপ্টার":"🚁","সেতু":"🌉","রাস্তা":"🛣️","স্কুল":"🏫","হাসপাতাল":"🏥","মসজিদ":"🕌","মন্দির":"🛕","গির্জা":"⛪","গোলাপ":"🌹","শাপলা":"🪷","সূর্য":"☀️","চাঁদ":"🌙","তারা":"⭐","হাত":"✋","কবুতর":"🕊️","ঘোড়া":"🐴","গরু":"🐄","ছাগল":"🐐","হাতি":"🐘","সিংহ":"🦁","বাঘ":"🐅","হরিণ":"🦌","প্রজাপতি":"🦋","মৌমাছি":"🐝","কলা":"🍌","কমলা":"🍊","আঙুর":"🍇","তরমুজ":"🍉","লিচু":"🍒","নারকেল":"🥥","ধান":"🌾","গম":"🌾","ভুট্টা":"🌽","আলু":"🥔","বেগুন":"🍆","মরিচ":"🌶️","পেঁয়াজ":"🧅","রসুন":"🧄","ডিম":"🥚","দুধ":"🥛","চা":"🍵","কফি":"☕","কেক":"🎂","বেলুন":"🎈","পতাকা":"🚩","ঘণ্টা":"🔔","কাঁচি":"✂️","হাতুড়ি":"🔨","কুড়াল":"🪓","কোদাল":"⛏️","লাঙল":"🚜","ট্রাক্টর":"🚜","নোঙর":"⚓","চাকা":"🛞","বল":"🏀","ক্রিকেট বল":"🏏","টেনিস":"🎾","ব্যাডমিন্টন":"🏸","দাবা":"♟️","তাস":"🃏","গিটার":"🎸","ঢোল":"🥁","বাঁশি":"🪈","হারমোনিয়াম":"🎹","মাইক":"🎤","ক্যামেরা":"📷","টেলিফোন":"☎️","চিঠি":"✉️","খাম":"✉️","ব্যাগ":"👜","জুতা":"👞","টুপি":"🧢","শাড়ি":"🥻","পাঞ্জাবি":"👕","আংটি":"💍","মুকুট":"👑","হীরা":"💎","টাকা":"💵","কয়েন":"🪙","ব্যাংক":"🏦","দোকান":"🏪","বাজার":"🏬","বাড়ি":"🏠","ঘর":"🏠","গাছ":"🌳","পাহাড়":"⛰️","নদী":"🏞️","সমুদ্র":"🌊","মেঘ":"☁️","বৃষ্টি":"🌧️","আগুন":"🔥","বিদ্যুৎ":"⚡","বাতি":"💡","ল্যাম্প":"💡"};
+function symbolIcon(name){if(!name)return "";name=name.trim();if(SYMBOL_ICONS[name])return SYMBOL_ICONS[name];for(var k in SYMBOL_ICONS){if(name.indexOf(k)>-1)return SYMBOL_ICONS[k]}return ""}
 function symbolBadge(c,x,y,d,bg,fg,ring){
   if(!d.symbol)return;
   var R=86;
@@ -2166,9 +2168,12 @@ function symbolBadge(c,x,y,d,bg,fg,ring){
   c.shadowColor="transparent";
   c.strokeStyle=ring;c.lineWidth=4;c.beginPath();c.arc(x,y,R-7,0,Math.PI*2);c.stroke();
   c.fillStyle=fg;c.textAlign="center";c.textBaseline="middle";
-  setFont(c,700,27,SANS);c.globalAlpha=.85;c.fillText("প্রতীক",x,y-34);c.globalAlpha=1;
+  var ic=symbolIcon(d.symbol);
+  if(ic){c.font="92px sans-serif";c.fillText(ic,x,y-8);
+    var s2=fit(c,d.symbol,R*1.55,34,900,SERIF,20);setFont(c,900,s2,SERIF);c.fillText(d.symbol,x,y+58);
+  }else{setFont(c,700,27,SANS);c.globalAlpha=.85;c.fillText("প্রতীক",x,y-34);c.globalAlpha=1;
   var s=fit(c,d.symbol,R*1.55,52,900,SERIF,28);
-  setFont(c,900,s,SERIF);c.fillText(d.symbol,x,y+22);
+  setFont(c,900,s,SERIF);c.fillText(d.symbol,x,y+22);}
   c.restore();
 }
 function brand(c,W,H,color){
@@ -2283,7 +2288,7 @@ var TEMPLATES=[
     setFont(c,700,38,SANS);
     var sw=c.measureText("প্রতীক: "+d.symbol).width+58;
     rr(c,tx,y,Math.min(sw,tw),68,34);c.fillStyle="#0a1e33";c.fill();
-    c.fillStyle="#e3c878";c.fillText("প্রতীক: "+d.symbol,tx+29,y+36);
+    c.fillStyle="#e3c878";c.fillText("প্রতীক: "+(symbolIcon(d.symbol)?symbolIcon(d.symbol)+" ":"")+d.symbol,tx+29,y+36);
     y+=92;
   }
   if(d.phone){setFont(c,700,40,SANS);c.fillStyle="#0a1e33";c.fillText(toBn(d.phone),tx,y+20)}
