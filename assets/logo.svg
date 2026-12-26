@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="প্রচারণা ডেস্ক">
+  <defs>
+    <linearGradient id="navy" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#173c63"/>
+      <stop offset=".55" stop-color="#0a2240"/>
+      <stop offset="1" stop-color="#061627"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f2d68a"/>
+      <stop offset=".5" stop-color="#dcb45e"/>
+      <stop offset="1" stop-color="#b98f34"/>
+    </linearGradient>
+  </defs>
+  <!-- গাঢ় নীল টাইল, সোনালি কিনারা -->
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#navy)" stroke="#e3c878" stroke-width="3"/>
+  <!-- ব্যালট কাগজ -->
+  <rect x="21" y="9" width="22" height="32" rx="3" fill="#fdfbf4"/>
+  <!-- টিকচিহ্ন -->
+  <path d="M26.2 22.6l4.1 4.1 7.6-8.6" fill="none" stroke="#0a2c4d" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- সোনালি ভোট-বাক্স -->
+  <rect x="13" y="39" width="38" height="14" rx="3.5" fill="url(#gold)"/>
+  <!-- বাক্সের মুখ (স্লট) -->
+  <rect x="23" y="39" width="18" height="4.2" fill="#061627"/>
+</svg>
